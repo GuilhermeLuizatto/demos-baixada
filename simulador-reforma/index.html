@@ -1,0 +1,743 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simulador da transição — CBS e IBS</title>
+<meta name="description" content="Simulador de demonstração: o que muda na tributação sobre consumo com a entrada da CBS e do IBS. Estimativa comparativa, com alíquotas configuráveis.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23132033'/%3E%3Cpath d='M8 21l5-6 4 3 7-9' stroke='%235BD6A6' stroke-width='2.4' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&amp;family=Inter:wght@400;500;600&amp;display=swap">
+
+<style>
+:root{
+  /* --marca e --marca-escura sao os dois tokens que o escritorio troca. */
+  --marca:#1F7A5A;
+  --marca-escura:#132033;
+
+  --tinta:#121820;
+  --tinta-fraca:#52606d;
+  --papel:#ffffff;
+  --papel-2:#f4f6f8;
+  --papel-3:#eceff3;
+  --borda:#dde3ea;
+  --sobe:#9a3412;
+  --desce:#13603f;
+  --sobe-fundo:#fdf1ea;
+  --desce-fundo:#eaf6f0;
+  --raio:14px;
+  --sombra:0 1px 2px rgba(18,24,32,.05), 0 8px 24px -12px rgba(18,24,32,.18);
+  --serif:"Inter Tight", "Segoe UI", system-ui, sans-serif;
+  --sans:"Inter", "Segoe UI", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --tinta:#e7ecf2;
+    --tinta-fraca:#9eabb8;
+    --papel:#0e141b;
+    --papel-2:#161f28;
+    --papel-3:#1d2832;
+    --borda:#2b3845;
+    --marca:#4FBF95;
+    --sobe:#f3ae88;
+    --desce:#7ce0b4;
+    --sobe-fundo:#2a1d16;
+    --desce-fundo:#132a22;
+    --sombra:0 1px 2px rgba(0,0,0,.4), 0 10px 30px -14px rgba(0,0,0,.7);
+  }
+}
+:root[data-theme="dark"]{
+  --tinta:#e7ecf2;
+  --tinta-fraca:#9eabb8;
+  --papel:#0e141b;
+  --papel-2:#161f28;
+  --papel-3:#1d2832;
+  --borda:#2b3845;
+  --marca:#4FBF95;
+  --sobe:#f3ae88;
+  --desce:#7ce0b4;
+  --sobe-fundo:#2a1d16;
+  --desce-fundo:#132a22;
+  --sombra:0 1px 2px rgba(0,0,0,.4), 0 10px 30px -14px rgba(0,0,0,.7);
+}
+
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; background:var(--papel); color:var(--tinta);
+  font:400 16px/1.6 var(--sans);
+}
+h1,h2,h3{font-family:var(--serif); font-weight:600; line-height:1.14; letter-spacing:-.018em; margin:0}
+p{margin:0}
+a{color:inherit}
+.wrap{width:100%; max-width:62rem; margin-inline:auto; padding-inline:16px}
+.skip{position:absolute; left:-9999px}
+.skip:focus{left:8px; top:8px; z-index:50; background:var(--papel); padding:.6rem 1rem; border-radius:8px; border:2px solid var(--marca)}
+:focus-visible{outline:2px solid var(--marca); outline-offset:2px; border-radius:4px}
+
+/* ---------- tarja de demonstracao ---------- */
+.demo-bar{
+  background:var(--marca-escura); color:#eef3f8; font-size:.85rem; line-height:1.5;
+  padding:.7rem 16px; text-align:center;
+}
+.demo-bar b{color:#fff}
+
+/* ---------- topo ---------- */
+.site-head{border-bottom:1px solid var(--borda); background:var(--papel); position:sticky; top:0; z-index:20}
+.site-head .wrap{display:flex; align-items:center; gap:.7rem; min-height:4.25rem; flex-wrap:wrap}
+.brand{display:flex; flex-direction:column; font-family:var(--serif); font-weight:700; font-size:1.05rem; text-decoration:none; letter-spacing:-.01em}
+.brand small{font-family:var(--sans); font-weight:500; font-size:.76rem; color:var(--tinta-fraca); letter-spacing:0}
+.site-head .vazio{margin-left:auto}
+.btn{
+  display:inline-flex; align-items:center; justify-content:center; gap:.5rem;
+  background:var(--marca); color:#fff; border:1px solid transparent; border-radius:999px;
+  padding:.62rem 1.15rem; font:600 .92rem/1 var(--sans); text-decoration:none; cursor:pointer;
+}
+.btn:hover{filter:brightness(.93)}
+.btn--sec{background:transparent; color:var(--tinta); border-color:var(--borda)}
+.btn--sec:hover{background:var(--papel-2); filter:none}
+
+/* ---------- hero ---------- */
+.hero{padding:clamp(2.5rem,7vw,4.5rem) 0 clamp(1.5rem,4vw,2.5rem)}
+.selo{
+  display:inline-block; font:600 .76rem/1 var(--sans); letter-spacing:.09em; text-transform:uppercase;
+  color:var(--marca); border:1px solid var(--borda); border-radius:999px; padding:.45rem .8rem; margin-bottom:1.1rem;
+}
+.hero h1{font-size:clamp(1.9rem,5.2vw,3.1rem); max-width:30ch}
+.hero .lede{margin-top:1.1rem; font-size:clamp(1rem,2.2vw,1.17rem); color:var(--tinta-fraca); max-width:58ch}
+.prazo{
+  margin-top:1.6rem; display:flex; gap:.9rem; align-items:flex-start;
+  background:var(--papel-2); border:1px solid var(--borda); border-left:3px solid var(--marca);
+  border-radius:var(--raio); padding:1rem 1.1rem; max-width:46rem;
+}
+.prazo .data{font-family:var(--serif); font-weight:700; font-size:1.5rem; line-height:1.05; white-space:nowrap; color:var(--marca)}
+.prazo p{font-size:.95rem}
+
+/* ---------- blocos ---------- */
+section{padding-block:clamp(2rem,5vw,3rem)}
+.titulo-sec{font-size:clamp(1.3rem,3.2vw,1.8rem); max-width:34ch}
+.sub-sec{margin-top:.7rem; color:var(--tinta-fraca); max-width:62ch; font-size:.97rem}
+
+/* ---------- formulario ---------- */
+.painel{
+  margin-top:1.8rem; background:var(--papel); border:1px solid var(--borda);
+  border-radius:var(--raio); box-shadow:var(--sombra); overflow:hidden;
+}
+.painel > .corpo{padding:clamp(1.1rem,3vw,1.8rem)}
+fieldset{border:0; margin:0; padding:0; min-width:0}
+legend{font:600 .8rem/1 var(--sans); letter-spacing:.07em; text-transform:uppercase; color:var(--tinta-fraca); padding:0 0 .9rem}
+.grade{display:grid; gap:1.1rem 1.3rem; grid-template-columns:repeat(auto-fit,minmax(14rem,1fr))}
+.campo{display:flex; flex-direction:column; gap:.4rem; min-width:0}
+.campo label,.rotulo-grupo{font:600 .9rem/1.35 var(--sans)}
+.campo .dica{font-size:.8rem; color:var(--tinta-fraca); line-height:1.45}
+input[type=text],input[type=number],select{
+  width:100%; font:400 1rem/1.3 var(--sans); color:var(--tinta);
+  background:var(--papel); border:1px solid var(--borda); border-radius:9px; padding:.62rem .7rem;
+}
+input:disabled{background:var(--papel-3); color:var(--tinta-fraca)}
+.sufixo{position:relative}
+.sufixo input{padding-right:2.6rem}
+.sufixo span{
+  position:absolute; right:.7rem; top:50%; transform:translateY(-50%);
+  font-size:.88rem; color:var(--tinta-fraca); pointer-events:none;
+}
+.escolhas{display:flex; flex-wrap:wrap; gap:.5rem; position:relative}
+.escolhas input{position:absolute; opacity:0; width:1px; height:1px}
+.escolhas label{
+  border:1px solid var(--borda); border-radius:999px; padding:.5rem .95rem; cursor:pointer;
+  font:500 .9rem/1 var(--sans); background:var(--papel);
+}
+.escolhas input:checked + label{border-color:var(--marca); background:var(--papel-2); box-shadow:inset 0 0 0 1px var(--marca); font-weight:600}
+.escolhas input:focus-visible + label{outline:2px solid var(--marca); outline-offset:2px}
+
+/* ---------- resultado ---------- */
+.resultado{background:var(--papel-2); border-top:1px solid var(--borda); padding:clamp(1.1rem,3vw,1.8rem)}
+.cartoes{display:grid; gap:1rem; grid-template-columns:repeat(auto-fit,minmax(15rem,1fr)); margin-top:1.1rem}
+.cartao{background:var(--papel); border:1px solid var(--borda); border-radius:12px; padding:1.05rem}
+.cartao h4{margin:0; font:600 .78rem/1.3 var(--sans); letter-spacing:.07em; text-transform:uppercase; color:var(--tinta-fraca)}
+.cartao .valor{font-family:var(--serif); font-weight:700; font-size:clamp(1.2rem,3.2vw,1.55rem); letter-spacing:-.02em; margin-top:.5rem; line-height:1.2}
+.cartao .pct{font-size:.9rem; color:var(--tinta-fraca); margin-top:.2rem}
+.cartao .nota{font-size:.82rem; color:var(--tinta-fraca); margin-top:.7rem; line-height:1.5; border-top:1px solid var(--borda); padding-top:.7rem}
+.cartao.destaque{border-color:var(--marca); box-shadow:inset 0 0 0 1px var(--marca)}
+.veredito{
+  margin-top:1.2rem; border-radius:12px; padding:1rem 1.1rem; border:1px solid var(--borda);
+  background:var(--papel); font-size:.97rem; line-height:1.6;
+}
+.veredito.sobe{background:var(--sobe-fundo); border-color:var(--sobe); color:var(--sobe)}
+.veredito.desce{background:var(--desce-fundo); border-color:var(--desce); color:var(--desce)}
+.veredito b{font-weight:700}
+.veredito .rotulo{display:block; font:700 .78rem/1 var(--sans); letter-spacing:.08em; text-transform:uppercase; margin-bottom:.45rem}
+.premissas{margin-top:1.1rem; font-size:.85rem; color:var(--tinta-fraca); line-height:1.65}
+.premissas ul{margin:.5rem 0 0; padding-left:1.1rem}
+.premissas code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:.92em}
+.vazio-aviso{font-size:.95rem; color:var(--tinta-fraca); margin-top:.8rem}
+
+/* ---------- limite ---------- */
+.limite{border:1px solid var(--borda); border-left:3px solid var(--sobe); background:var(--papel-2); border-radius:var(--raio); padding:1.1rem 1.2rem; margin-top:1.6rem}
+.limite h3{font-size:1.05rem}
+.limite p{margin-top:.6rem; font-size:.94rem; color:var(--tinta-fraca)}
+
+/* ---------- config do escritorio ---------- */
+details.config{border:1px dashed var(--borda); border-radius:var(--raio); margin-top:1.6rem; background:var(--papel-2)}
+details.config summary{cursor:pointer; padding:.95rem 1.1rem; font:600 .95rem/1.3 var(--sans); list-style:none}
+details.config summary::-webkit-details-marker{display:none}
+details.config summary::before{content:"\25B8  "; color:var(--marca)}
+details.config[open] summary::before{content:"\25BE  "}
+details.config .corpo{padding:0 1.1rem 1.2rem}
+
+/* ---------- explicacao ---------- */
+.passos{display:grid; gap:1rem; grid-template-columns:repeat(auto-fit,minmax(16rem,1fr)); margin-top:1.6rem}
+.passo{background:var(--papel-2); border:1px solid var(--borda); border-radius:12px; padding:1.1rem}
+.passo .n{font-family:var(--serif); font-weight:700; color:var(--marca); font-size:.9rem; letter-spacing:.06em}
+.passo h3{font-size:1.02rem; margin-top:.45rem}
+.passo p{margin-top:.5rem; font-size:.92rem; color:var(--tinta-fraca)}
+
+details.faq{border-bottom:1px solid var(--borda)}
+details.faq summary{cursor:pointer; padding:1rem 0; font:600 1rem/1.4 var(--sans); list-style:none; display:flex; gap:.7rem}
+details.faq summary::-webkit-details-marker{display:none}
+details.faq summary::before{content:"+"; color:var(--marca); font-weight:700; flex:none}
+details.faq[open] summary::before{content:"\2013"}
+details.faq .resposta{padding:0 0 1.1rem 1.4rem; color:var(--tinta-fraca); font-size:.95rem; max-width:62ch}
+
+/* ---------- final ---------- */
+.final{background:var(--marca-escura); color:#eaf0f7; margin-top:2rem}
+.final h2{font-size:clamp(1.4rem,3.6vw,2.1rem); color:#fff; max-width:30ch}
+.final p{margin-top:.9rem; color:#c2cedc; max-width:54ch}
+.final .btn{margin-top:1.5rem; background:var(--marca); color:#fff}
+footer{border-top:1px solid var(--borda); padding-block:1.8rem; font-size:.85rem; color:var(--tinta-fraca)}
+footer p + p{margin-top:.6rem}
+@media (max-width:560px){
+  .prazo{flex-direction:column; gap:.5rem}
+  .site-head .wrap{min-height:0; padding-block:.8rem}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#simulador">Ir para o simulador</a>
+
+<div class="demo-bar" role="note">
+  <b>Demonstração.</b> Página de exemplo, feita para avaliação de escritórios contábeis. Não
+  foi aprovada nem publicada por nenhum escritório, e as alíquotas carregadas aqui são
+  estimativas de referência que ainda precisam ser conferidas.
+</div>
+
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="#inicio">
+      <span data-marca-nome>Nome do Escritório</span>
+      <small data-marca-linha>Contabilidade &middot; Baixada Santista</small>
+    </a>
+    <span class="vazio"></span>
+    <button class="btn btn--sec" type="button" id="btn-tema" aria-pressed="false">Tema escuro</button>
+    <a class="btn" href="#contato">Falar com o escritório</a>
+  </div>
+</header>
+
+<main id="inicio">
+
+<div class="wrap hero">
+  <span class="selo">Transição CBS e IBS</span>
+  <h1>O que muda na sua empresa quando a CBS entra em vigor.</h1>
+  <p class="lede">Uma simulação em dois minutos, com os números da sua empresa, para você
+    chegar na conversa com o contador já sabendo quais são as perguntas certas.</p>
+
+  <div class="prazo">
+    <span class="data">Jan<br>2027</span>
+    <p><b>A CBS passa a ser cobrada e PIS/COFINS são extintos.</b> 2026 foi o ano de teste,
+      com CBS a 0,9% e IBS a 0,1%, compensáveis. A partir daqui a conta muda de lógica: o
+      imposto passa a incidir sobre o valor que você agrega, não sobre o seu faturamento
+      inteiro.</p>
+  </div>
+</div>
+
+<section class="wrap" id="simulador">
+  <h2 class="titulo-sec">Simulação</h2>
+  <p class="sub-sec">Nenhum dado sai deste navegador: a conta é feita aqui na sua tela e não é
+    enviada para lugar nenhum.</p>
+
+  <form class="painel" id="form" autocomplete="off">
+    <div class="corpo">
+      <fieldset>
+        <legend>Sua empresa hoje</legend>
+
+        <div class="campo">
+          <span class="rotulo-grupo" id="lbl-regime">Regime tributário</span>
+          <div class="escolhas" role="radiogroup" aria-labelledby="lbl-regime">
+            <input type="radio" name="regime" id="r-simples" value="simples" checked>
+            <label for="r-simples">Simples Nacional</label>
+            <input type="radio" name="regime" id="r-presumido" value="presumido">
+            <label for="r-presumido">Lucro Presumido</label>
+            <input type="radio" name="regime" id="r-real" value="real">
+            <label for="r-real">Lucro Real</label>
+          </div>
+        </div>
+
+        <div class="grade" style="margin-top:1.3rem">
+          <div class="campo">
+            <label for="fat">Faturamento dos últimos 12 meses</label>
+            <div class="sufixo">
+              <input type="number" id="fat" inputmode="numeric" min="0" step="1000" value="1200000">
+              <span>R$</span>
+            </div>
+            <span class="dica">Receita bruta, sem descontar nada.</span>
+          </div>
+
+          <div class="campo" data-so="simples">
+            <label for="das">Alíquota efetiva do seu DAS</label>
+            <div class="sufixo">
+              <input type="number" id="das" inputmode="decimal" min="0" max="100" step="0.01" value="8.5">
+              <span>%</span>
+            </div>
+            <span class="dica">Está no seu último DAS. Não é a alíquota da tabela do anexo: é
+              a efetiva, já com a dedução.</span>
+          </div>
+
+          <div class="campo" data-so="presumido real">
+            <label for="pc">PIS e COFINS que você paga hoje</label>
+            <div class="sufixo">
+              <input type="number" id="pc" inputmode="decimal" min="0" max="100" step="0.01" value="3.65">
+              <span>%</span>
+            </div>
+            <span class="dica" id="dica-pc">3,65% é o cumulativo do Presumido, sem crédito
+              sobre compras.</span>
+          </div>
+
+          <div class="campo" data-so="presumido real">
+            <label for="icms">ICMS ou ISS efetivo</label>
+            <div class="sufixo">
+              <input type="number" id="icms" inputmode="decimal" min="0" max="100" step="0.01" value="4">
+              <span>%</span>
+            </div>
+            <span class="dica">O que sobra de fato, já com os créditos que você aproveita. Se
+              não souber, pergunte ao contador — chutar aqui estraga a conta.</span>
+          </div>
+
+          <div class="campo">
+            <label for="insumo">Compras e custos com nota, sobre o faturamento</label>
+            <div class="sufixo">
+              <input type="number" id="insumo" inputmode="decimal" min="0" max="95" step="1" value="40">
+              <span>%</span>
+            </div>
+            <span class="dica">Mercadoria, matéria-prima, serviço tomado de PJ, aluguel com
+              nota, energia. <b>Não</b> entra folha de pagamento nem pró-labore.</span>
+          </div>
+
+          <div class="campo">
+            <label for="b2b">Quanto você vende para outras empresas</label>
+            <div class="sufixo">
+              <input type="number" id="b2b" inputmode="decimal" min="0" max="100" step="5" value="50">
+              <span>%</span>
+            </div>
+            <span class="dica">O resto é consumidor final. Isso muda a conversa inteira no
+              Simples Nacional.</span>
+          </div>
+        </div>
+      </fieldset>
+    </div>
+
+    <div class="resultado" aria-live="polite">
+      <h3 class="titulo-sec" style="font-size:1.15rem">Resultado</h3>
+      <div id="saida-corpo"></div>
+    </div>
+  </form>
+
+  <div class="limite">
+    <h3>O que este simulador não é</h3>
+    <p><b>Não é cálculo tributário e não substitui o seu contador.</b> É uma estimativa
+      comparativa, feita para você entender a direção da mudança e chegar preparado na
+      conversa. Quem apura tributo e assina essa responsabilidade é um profissional com
+      registro no CRC.</p>
+    <p>E tem um motivo concreto para o resultado vir como faixa, e não como número: <b>a
+      alíquota de referência depende de resolução do Senado</b>. Enquanto ela não estiver
+      publicada e consolidada, qualquer simulador que mostre um número exato está escondendo
+      uma premissa. Este mostra as duas pontas, e diz quais usou.</p>
+  </div>
+
+  <details class="config">
+    <summary>Configuração do escritório (não aparece para o cliente final)</summary>
+    <div class="corpo">
+      <p class="sub-sec" style="margin-top:0">Estes são os parâmetros da simulação. O
+        escritório define, assina e atualiza quando a alíquota de referência for publicada.
+        A data abaixo aparece junto do resultado.</p>
+      <div class="grade" style="margin-top:1.2rem">
+        <div class="campo">
+          <label for="c-nome">Nome do escritório</label>
+          <input type="text" id="c-nome" value="Nome do Escritório">
+        </div>
+        <div class="campo">
+          <label for="c-linha">Linha de apoio</label>
+          <input type="text" id="c-linha" value="Contabilidade · Baixada Santista">
+        </div>
+        <div class="campo">
+          <label for="c-cbs-min">CBS 2027 — ponta de baixo</label>
+          <div class="sufixo"><input type="number" id="c-cbs-min" step="0.1" value="8.8"><span>%</span></div>
+        </div>
+        <div class="campo">
+          <label for="c-cbs-max">CBS 2027 — ponta de cima</label>
+          <div class="sufixo"><input type="number" id="c-cbs-max" step="0.1" value="11.3"><span>%</span></div>
+        </div>
+        <div class="campo">
+          <label for="c-tot-min">CBS + IBS no modelo cheio — ponta de baixo</label>
+          <div class="sufixo"><input type="number" id="c-tot-min" step="0.1" value="24.5"><span>%</span></div>
+        </div>
+        <div class="campo">
+          <label for="c-tot-max">CBS + IBS no modelo cheio — ponta de cima</label>
+          <div class="sufixo"><input type="number" id="c-tot-max" step="0.1" value="28.5"><span>%</span></div>
+        </div>
+        <div class="campo">
+          <label for="c-data">Data da referência usada</label>
+          <input type="text" id="c-data" value="02/12/2026 — resolução do Senado ainda não publicada">
+        </div>
+        <div class="campo">
+          <label for="c-zap">WhatsApp do escritório</label>
+          <input type="text" id="c-zap" value="">
+          <span class="dica">Em branco nesta demonstração: nenhum número foi confirmado.</span>
+        </div>
+      </div>
+    </div>
+  </details>
+</section>
+
+<section class="wrap">
+  <h2 class="titulo-sec">Por que a conta muda de lógica</h2>
+  <p class="sub-sec">Três mudanças explicam quase todo o resultado acima. Nenhuma delas é
+    sobre a alíquota ser maior ou menor.</p>
+  <div class="passos">
+    <article class="passo">
+      <span class="n">01</span>
+      <h3>Crédito integral</h3>
+      <p>Hoje boa parte do que você paga na compra fica pelo caminho. No modelo novo, o
+        imposto que veio na nota do seu fornecedor volta como crédito. Quem compra muito com
+        nota tende a sentir melhora; quem quase não tem insumo, não.</p>
+    </article>
+    <article class="passo">
+      <span class="n">02</span>
+      <h3>Imposto por fora</h3>
+      <p>A alíquota deixa de estar embutida no preço e passa a aparecer destacada. O número
+        parece maior porque antes ele estava escondido dentro do mesmo preço.</p>
+    </article>
+    <article class="passo">
+      <span class="n">03</span>
+      <h3>Quem arrecada é o destino</h3>
+      <p>A arrecadação passa a ser do lugar onde está o cliente, não de onde está a empresa.
+        Para quem vende para fora da cidade ou do estado, isso muda planejamento que hoje
+        funciona.</p>
+    </article>
+  </div>
+</section>
+
+<section class="wrap">
+  <h2 class="titulo-sec">Perguntas que aparecem antes da conta</h2>
+  <div style="margin-top:1.4rem">
+    <details class="faq">
+      <summary>Por que o resultado é uma faixa e não um número?</summary>
+      <div class="resposta">Porque a alíquota de referência depende de resolução do Senado.
+        As estimativas que circulam para a CBS de 2027 variam bastante entre si, e essa
+        diferença muda o resultado de qualquer simulação. Mostrar as duas pontas é a única
+        forma honesta de simular agora.</div>
+    </details>
+    <details class="faq">
+      <summary>Estou no Simples. Preciso fazer alguma coisa?</summary>
+      <div class="resposta">O Simples Nacional continua existindo, e quem ficar nele segue
+        pagando o DAS. A questão não é a sua carga: é que o seu cliente pessoa jurídica
+        passa a poder aproveitar crédito integral quando compra de quem apura por fora — e
+        não aproveita o mesmo quando compra de quem está no Simples. Isso aparece como
+        pressão de preço, não como imposto. É a conversa mais importante do ano para quem
+        vende para empresa.</div>
+    </details>
+    <details class="faq">
+      <summary>A minha carga vai cair?</summary>
+      <div class="resposta">Para parte das empresas sim, para parte não. Depende muito de
+        quanto do seu custo tem nota e de para quem você vende. Esta página não promete
+        economia, e qualquer um que prometa antes de ver os seus números está adivinhando.</div>
+    </details>
+    <details class="faq">
+      <summary>Vocês guardam o que eu digito?</summary>
+      <div class="resposta">Não. A conta roda no seu navegador e nada é enviado. Se você
+        fechar a página, não fica registro nenhum.</div>
+    </details>
+    <details class="faq">
+      <summary>Posso usar esse resultado para recolher imposto?</summary>
+      <div class="resposta">Não. É estimativa comparativa, para orientar decisão e preparar a
+        conversa. Apuração e recolhimento exigem análise do caso concreto por profissional
+        com registro no CRC.</div>
+    </details>
+  </div>
+</section>
+
+<section class="final" id="contato">
+  <div class="wrap">
+    <h2>A simulação já diz a direção. O seu caso precisa de alguém olhando.</h2>
+    <p>Mande o resultado para o escritório e a gente vê o que ele quer dizer na sua operação
+      — contrato, preço, crédito e o que precisa mudar antes de janeiro.</p>
+    <a class="btn" id="cta-zap" href="#contato">Falar com o escritório</a>
+    <p id="cta-nota" style="font-size:.85rem; margin-top:1rem">Nesta demonstração o botão não
+      leva a lugar nenhum: nenhum número de contato foi confirmado.</p>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><b>Demonstração técnica.</b> Simulador de exemplo, construído por Guilherme Luizatto
+      para avaliação de escritórios contábeis da Baixada Santista.</p>
+    <p>As alíquotas são parâmetros editáveis, não valores oficiais. Antes de qualquer uso
+      real, conferir a LC 214/2025 e a resolução do Senado que fixa as alíquotas de
+      referência.</p>
+    <p>Nada nesta página constitui consultoria tributária.</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ---------- tema ---------- */
+  var btnTema = document.getElementById("btn-tema");
+  var raiz = document.documentElement;
+  function escuroAtivo(){
+    if (raiz.dataset.theme) return raiz.dataset.theme === "dark";
+    return matchMedia("(prefers-color-scheme: dark)").matches;
+  }
+  function pintaBotao(){
+    var e = escuroAtivo();
+    btnTema.textContent = e ? "Tema claro" : "Tema escuro";
+    btnTema.setAttribute("aria-pressed", e ? "true" : "false");
+  }
+  btnTema.addEventListener("click", function(){
+    raiz.dataset.theme = escuroAtivo() ? "light" : "dark";
+    pintaBotao();
+  });
+  pintaBotao();
+
+  /* ---------- utilidades ---------- */
+  var moeda = new Intl.NumberFormat("pt-BR", { style:"currency", currency:"BRL", maximumFractionDigits:0 });
+  function pct(v){ return v.toLocaleString("pt-BR", { minimumFractionDigits:1, maximumFractionDigits:2 }) + "%"; }
+  function num(id){ var v = parseFloat(document.getElementById(id).value); return isFinite(v) ? v : 0; }
+  function texto(id){ return document.getElementById(id).value.trim(); }
+  function esc(s){
+    return String(s).replace(/[&<>"]/g, function(c){
+      return ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;" })[c];
+    });
+  }
+
+  function cartao(titulo, faixaMin, faixaMax, fat, nota, destaque){
+    var valor, linhaPct;
+    if (Math.round(faixaMin) === Math.round(faixaMax)){
+      valor = moeda.format(faixaMin);
+      linhaPct = fat > 0 ? pct(faixaMin / fat * 100) + " do faturamento" : "";
+    } else {
+      valor = moeda.format(faixaMin) + " a " + moeda.format(faixaMax);
+      linhaPct = fat > 0 ? pct(faixaMin / fat * 100) + " a " + pct(faixaMax / fat * 100) + " do faturamento" : "";
+    }
+    return '<div class="cartao' + (destaque ? " destaque" : "") + '">' +
+      "<h4>" + esc(titulo) + "</h4>" +
+      '<p class="valor">' + valor + "</p>" +
+      '<p class="pct">' + linhaPct + "</p>" +
+      (nota ? '<p class="nota">' + nota + "</p>" : "") +
+      "</div>";
+  }
+
+  function premissas(lista){
+    return '<div class="premissas"><b>Premissas desta simulação</b><ul>' +
+      lista.map(function(i){ return "<li>" + i + "</li>"; }).join("") +
+      "</ul></div>";
+  }
+
+  /* ---------- motor ---------- */
+  function calcula(){
+    var regime = document.querySelector('input[name="regime"]:checked').value;
+    var fat = Math.max(0, num("fat"));
+    var insumo = Math.min(95, Math.max(0, num("insumo"))) / 100;
+    var b2b = Math.min(100, Math.max(0, num("b2b"))) / 100;
+
+    var cbsMin = num("c-cbs-min") / 100, cbsMax = num("c-cbs-max") / 100;
+    var totMin = num("c-tot-min") / 100, totMax = num("c-tot-max") / 100;
+    var dataRef = texto("c-data") || "sem data informada";
+
+    if (fat <= 0){
+      return '<p class="vazio-aviso">Informe o faturamento para ver a simulação.</p>';
+    }
+
+    var valorAgregado = fat * (1 - insumo);
+    var html = "";
+
+    if (regime === "simples"){
+      var das = num("das") / 100;
+      var cargaDas = fat * das;
+      var faturaB2b = fat * b2b;
+      var creditoMin = faturaB2b * totMin, creditoMax = faturaB2b * totMax;
+
+      html += '<p class="sub-sec" style="margin-top:.6rem">No Simples Nacional a sua carga não é'
+           + " o ponto. O ponto é o crédito que o seu cliente pessoa jurídica deixa de aproveitar"
+           + " quando compra de você.</p>";
+
+      html += '<div class="cartoes">'
+           + cartao("O seu DAS, se você ficar no Simples", cargaDas, cargaDas, fat,
+                    "Não muda com a reforma. O Simples Nacional continua existindo.", false)
+           + cartao("Crédito que o seu cliente PJ não aproveita", creditoMin, creditoMax, fat,
+                    "Sobre os " + pct(b2b * 100) + " que você vende para empresa. Quem compra de"
+                    + " fornecedor que apura por fora recupera isso; de quem está no Simples, não"
+                    + " recupera o mesmo.", true)
+           + cartao("O seu valor agregado", valorAgregado, valorAgregado, fat,
+                    "Faturamento menos compras e custos com nota. É sobre isso que o modelo novo"
+                    + " incide, e é por isso que quem tem pouco insumo sente mais.", false)
+           + "</div>";
+
+      if (b2b >= 0.4){
+        html += '<div class="veredito sobe"><span class="rotulo">Decisão a tomar antes de janeiro</span>'
+             + "Você vende <b>" + pct(b2b * 100) + "</b> para outras empresas. Esse é o perfil em que"
+             + " permanecer no Simples pode custar mais caro do que o imposto economizado: o seu"
+             + " cliente PJ passa a comparar o seu preço com o de um fornecedor que lhe dá crédito"
+             + " integral. A conta de sair ou ficar envolve IRPJ, CSLL e contribuição previdenciária"
+             + " fora do DAS, e precisa ser feita caso a caso.</div>";
+      } else {
+        html += '<div class="veredito"><span class="rotulo">Leitura deste perfil</span>'
+             + "Você vende <b>" + pct(100 - b2b * 100) + "</b> para consumidor final, que não"
+             + " aproveita crédito de ninguém. Nesse perfil a pressão para sair do Simples é bem"
+             + " menor, e a tendência é que ficar continue fazendo sentido. O que merece atenção é"
+             + " a sua <b>cadeia de compras</b>: os seus fornecedores vão repassar preço de um jeito"
+             + " diferente.</div>";
+      }
+
+      html += premissas([
+        "Alíquota efetiva do DAS informada por você: <code>" + pct(das * 100) + "</code>.",
+        "CBS + IBS no modelo cheio: <code>" + pct(totMin * 100) + " a " + pct(totMax * 100) + "</code>.",
+        "Referência de alíquota: " + esc(dataRef) + ".",
+        "O DAS inclui IRPJ, CSLL e CPP, que <b>não</b> têm equivalente nas colunas de CBS e IBS. "
+        + "Por isso este simulador não compara os dois como se fossem a mesma coisa."
+      ]);
+
+      return html;
+    }
+
+    /* Lucro Presumido e Lucro Real */
+    var pcPct = num("pc") / 100;
+    var icms = num("icms") / 100;
+    var baseFederal = (regime === "real") ? valorAgregado : fat;
+
+    var hojeFederal = baseFederal * pcPct;
+    var hojeEstadual = fat * icms;
+    var hoje = hojeFederal + hojeEstadual;
+
+    var cbs2027Min = valorAgregado * cbsMin, cbs2027Max = valorAgregado * cbsMax;
+    var ano2027Min = cbs2027Min + hojeEstadual, ano2027Max = cbs2027Max + hojeEstadual;
+    var cheioMin = valorAgregado * totMin, cheioMax = valorAgregado * totMax;
+
+    html += '<div class="cartoes">'
+         + cartao("Hoje", hoje, hoje, fat,
+                  (regime === "real"
+                    ? "PIS/COFINS não cumulativo sobre o valor agregado, mais ICMS ou ISS efetivo sobre o faturamento."
+                    : "PIS/COFINS cumulativo sobre o faturamento, mais ICMS ou ISS efetivo."), false)
+         + cartao("2027 — CBS entra, ICMS e ISS continuam", ano2027Min, ano2027Max, fat,
+                  "PIS e COFINS são extintos e a CBS passa a incidir com crédito integral. ICMS e"
+                  + " ISS seguem como hoje: a transição deles só começa em 2029.", true)
+         + cartao("Modelo cheio — CBS + IBS", cheioMin, cheioMax, fat,
+                  "Cenário final, com ICMS e ISS já extintos e crédito integral na cadeia.", false)
+         + "</div>";
+
+    var difMin = ano2027Min - hoje, difMax = ano2027Max - hoje;
+    var cls, rotulo, frase;
+    if (difMin > 0){
+      cls = "sobe"; rotulo = "Tendência: carga maior em 2027";
+      frase = "Nas duas pontas da faixa a conta sobe, entre <b>" + moeda.format(difMin) + "</b> e <b>"
+            + moeda.format(difMax) + "</b> no ano.";
+    } else if (difMax < 0){
+      cls = "desce"; rotulo = "Tendência: carga menor em 2027";
+      frase = "Nas duas pontas da faixa a conta cai, entre <b>" + moeda.format(Math.abs(difMax))
+            + "</b> e <b>" + moeda.format(Math.abs(difMin)) + "</b> no ano.";
+    } else {
+      cls = ""; rotulo = "Tendência: depende da alíquota que sair";
+      frase = "A faixa atravessa o zero: com a alíquota na ponta de baixo a conta cai, na ponta de"
+            + " cima ela sobe. Esse é exatamente o perfil que precisa acompanhar a resolução do"
+            + " Senado antes de mexer em preço ou contrato.";
+    }
+    html += '<div class="veredito ' + cls + '"><span class="rotulo">' + rotulo + "</span>" + frase
+         + " O que mais empurra esse resultado é o seu nível de compras com nota: <b>"
+         + pct(insumo * 100) + "</b> do faturamento.</div>";
+
+    if (insumo <= 0.2){
+      html += '<div class="veredito"><span class="rotulo">Atenção neste perfil</span>'
+           + "Com só <b>" + pct(insumo * 100) + "</b> de compras com nota, quase todo o seu"
+           + " faturamento é valor agregado — e folha de pagamento não gera crédito. É o perfil que"
+           + " mais tende a pagar mais no modelo novo, e vale levantar o que hoje é contratado sem"
+           + " nota ou de prestador pessoa física.</div>";
+    }
+
+    html += premissas([
+      "PIS/COFINS informado: <code>" + pct(pcPct * 100) + "</code>"
+        + (regime === "real" ? " sobre o valor agregado (não cumulativo)." : " sobre o faturamento (cumulativo)."),
+      "ICMS ou ISS efetivo informado: <code>" + pct(icms * 100) + "</code> sobre o faturamento.",
+      "CBS de 2027: <code>" + pct(cbsMin * 100) + " a " + pct(cbsMax * 100) + "</code>, com crédito integral.",
+      "CBS + IBS no modelo cheio: <code>" + pct(totMin * 100) + " a " + pct(totMax * 100) + "</code>.",
+      "Base de crédito: compras e custos com nota, <code>" + pct(insumo * 100) + "</code> do faturamento.",
+      "Referência de alíquota: " + esc(dataRef) + ".",
+      "Fora da conta: IRPJ, CSLL, folha, regimes específicos e diferenciados, cesta básica, "
+      + "Zona Franca e qualquer benefício setorial."
+    ]);
+
+    return html;
+  }
+
+  /* ---------- amarracao ---------- */
+  var saida = document.getElementById("saida-corpo");
+  var form = document.getElementById("form");
+
+  function mostraCampos(){
+    var regime = document.querySelector('input[name="regime"]:checked').value;
+    Array.prototype.forEach.call(document.querySelectorAll("[data-so]"), function(el){
+      var vale = el.dataset.so.split(" ").indexOf(regime) >= 0;
+      el.hidden = !vale;
+      Array.prototype.forEach.call(el.querySelectorAll("input"), function(i){ i.disabled = !vale; });
+    });
+
+    var dica = document.getElementById("dica-pc");
+    var campoPc = document.getElementById("pc");
+    if (regime === "real"){
+      dica.textContent = "9,25% é o não cumulativo do Real, e aqui ele já entra com crédito sobre as suas compras.";
+      if (campoPc.value === "3.65") campoPc.value = "9.25";
+    } else if (regime === "presumido"){
+      dica.textContent = "3,65% é o cumulativo do Presumido, sem crédito sobre compras.";
+      if (campoPc.value === "9.25") campoPc.value = "3.65";
+    }
+  }
+
+  function aplicaMarca(){
+    var nome = texto("c-nome") || "Nome do Escritório";
+    var linha = texto("c-linha");
+    document.querySelector("[data-marca-nome]").textContent = nome;
+    document.querySelector("[data-marca-linha]").textContent = linha;
+    document.title = "Simulador da transição — " + nome;
+
+    var zap = texto("c-zap").replace(/\D/g, "");
+    var cta = document.getElementById("cta-zap");
+    var nota = document.getElementById("cta-nota");
+    if (zap.length >= 10){
+      cta.href = "https://wa.me/" + (zap.length <= 11 ? "55" + zap : zap);
+      cta.target = "_blank";
+      cta.rel = "noopener";
+      nota.textContent = "Abre uma conversa no WhatsApp do escritório.";
+    } else {
+      cta.href = "#contato";
+      cta.removeAttribute("target");
+      nota.textContent = "Nesta demonstração o botão não leva a lugar nenhum: nenhum número de contato foi confirmado.";
+    }
+  }
+
+  function roda(){
+    mostraCampos();
+    aplicaMarca();
+    saida.innerHTML = calcula();
+  }
+
+  form.addEventListener("input", roda);
+  form.addEventListener("change", roda);
+  form.addEventListener("submit", function(e){ e.preventDefault(); roda(); });
+  roda();
+})();
+</script>
+</body>
+</html>
