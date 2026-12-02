@@ -1,0 +1,1096 @@
+<!doctype html>
+<html lang="pt-BR" class="no-js" data-ambicao="elevado">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dr. Vinícius Gennaro — consultório odontológico em Praia Grande</title>
+<meta name="description" content="Consultório odontológico em Praia Grande. Como marcar, o que esperar da primeira consulta e o que levar.">
+<meta name="robots" content="noindex, nofollow">
+<meta property="og:type" content="profile">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Dr. Vinícius Gennaro — consultório odontológico em Praia Grande">
+<meta property="og:description" content="Como marcar, o que esperar da primeira consulta e o que levar.">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231E2A24'/%3E%3Crect x='8' y='8' width='7' height='16' rx='1.5' fill='%23E4EEE7'/%3E%3Crect x='18' y='8' width='7' height='16' rx='1.5' fill='%23D97A3A'/%3E%3C/svg%3E">
+
+<script>(function(d){d.classList.remove('no-js');try{if(localStorage.getItem('mk-pausado')==='1')d.classList.add('mk-pausado')}catch(e){}var r=matchMedia('(prefers-reduced-motion: reduce)').matches,s=navigator.connection&&navigator.connection.saveData;if(!r&&!s){d.classList.add('mk-motion');setTimeout(function(){if(!window.__mkReady)d.classList.remove('mk-motion')},3000)}})(document.documentElement)</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Martel:wght@400;600&family=Cabin:wght@400;500;600&display=swap">
+
+<style>
+/* ===== motion kit (embutido) ===== */
+/*
+ * motion-kit.css — estados iniciais e finais do motion kit (ref. 12).
+ * Copie para o projeto junto com motion-kit.js. Os estados "escondidos" só valem com a classe
+ * `mk-motion` no <html>, que o snippet do <head> põe apenas quando o movimento é permitido.
+ * Sem JS, com redução de movimento ou economia de dados: tudo aparece no estado final.
+ */
+/*
+ * Tokens de movimento (ref. 12 §2.1): troque os VALORES por projeto, nunca crie curvas ou durações
+ * soltas fora deles. 2–3 curvas, 3 durações, 1 distância, 1 stagger. `--mk-ease-sig` é opcional e
+ * só vale para o momento assinatura.
+ */
+:root {
+  --mk-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --mk-ease-inout: cubic-bezier(0.645, 0.045, 0.355, 1);
+  --mk-ease-sig: var(--mk-ease-out);
+  --mk-dur-ui: 0.24s;
+  --mk-dur-reveal: 0.9s;
+  --mk-dur-scene: 1.2s;
+  --mk-rise: 40px;
+  --mk-stagger: 0.06s;
+  /* aliases da v2.1 (não use em código novo) */
+  --mk-ease: var(--mk-ease-out);
+  --mk-ease-in-out: var(--mk-ease-inout);
+}
+
+/* ---------- Cenas de cor: o kit troca html[data-mk-scene] conforme a seção no centro da tela ---------- */
+html[data-mk-scene] body {
+  transition: background-color var(--mk-dur-scene) var(--mk-ease-inout), color var(--mk-dur-scene) var(--mk-ease-inout);
+}
+
+/* ---------- Revelações ---------- */
+.mk-motion [data-mk="fade"] { opacity: 0; transition: opacity var(--mk-dur-reveal) var(--mk-ease-out); }
+.mk-motion [data-mk="rise"] {
+  opacity: 0; transform: translate3d(0, var(--mk-rise), 0);
+  transition: opacity var(--mk-dur-reveal) var(--mk-ease-out), transform var(--mk-dur-reveal) var(--mk-ease-out);
+}
+.mk-motion [data-mk="scale"] {
+  opacity: 0; transform: scale(0.94);
+  transition: opacity var(--mk-dur-reveal) var(--mk-ease-out), transform var(--mk-dur-reveal) var(--mk-ease-out);
+}
+.mk-motion [data-mk="clip"] {
+  clip-path: inset(100% 0 0 0);
+  transition: clip-path var(--mk-dur-scene) var(--mk-ease-inout);
+}
+.mk-motion [data-mk="clip-x"] {
+  clip-path: inset(0 100% 0 0);
+  transition: clip-path var(--mk-dur-scene) var(--mk-ease-inout);
+}
+/* Imagem que "carrega" com máscara e zoom (ref. 12 §4.2) */
+.mk-motion [data-mk="img-reveal"] {
+  clip-path: inset(14% 10% 14% 10% round 28px);
+  transition: clip-path var(--mk-dur-scene) var(--mk-ease-inout);
+}
+.mk-motion [data-mk="img-reveal"] img,
+.mk-motion [data-mk="img-reveal"] video { transform: scale(1.22); transition: transform calc(var(--mk-dur-scene) * 1.35) var(--mk-ease-out); }
+
+.mk-motion [data-mk].mk-in { opacity: 1; transform: none; clip-path: inset(0 0 0 0 round 0); }
+.mk-motion [data-mk="img-reveal"].mk-in img,
+.mk-motion [data-mk="img-reveal"].mk-in video { transform: scale(1); }
+
+/* Texto dividido em palavras/letras com máscara (o kit cria .mk-word > .mk-piece) */
+.mk-word { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: 0.08em; margin-bottom: -0.08em; }
+.mk-piece { display: inline-block; }
+.mk-motion [data-mk^="split"] .mk-piece {
+  transform: translate3d(0, 110%, 0);
+  transition: transform var(--mk-dur-reveal) var(--mk-ease-out);
+  transition-delay: calc(var(--mk-i, 0) * var(--mk-stagger));
+}
+.mk-motion [data-mk^="split"].mk-in .mk-piece { transform: none; }
+
+/* Filhos em cascata: <ul data-mk-stagger> com filhos data-mk */
+.mk-motion [data-mk-stagger] > [data-mk] { transition-delay: calc(var(--mk-i, 0) * var(--mk-stagger)); }
+
+/* ---------- Preloader ---------- */
+[data-mk-preloader] { position: fixed; inset: 0; z-index: 9999; display: none; }
+.mk-motion [data-mk-preloader] { display: grid; place-items: center; clip-path: inset(0 0 0 0); transition: clip-path var(--mk-dur-reveal) var(--mk-ease-inout); }
+.mk-motion.mk-loaded [data-mk-preloader] { clip-path: inset(0 0 100% 0); pointer-events: none; }
+
+/* ---------- Marquee (pausa no hover/foco, no botão e com redução de movimento: WCAG 2.2.2) ---------- */
+[data-mk-marquee] { overflow: hidden; }
+[data-mk-marquee] > .mk-marquee-track { display: flex; width: max-content; }
+.mk-motion [data-mk-marquee] > .mk-marquee-track { animation: mk-marquee var(--mk-marquee-dur, 28s) linear infinite; }
+.mk-motion [data-mk-marquee]:hover > .mk-marquee-track,
+.mk-motion [data-mk-marquee]:focus-within > .mk-marquee-track,
+.mk-motion [data-mk-marquee].mk-paused > .mk-marquee-track { animation-play-state: paused; }
+@keyframes mk-marquee { to { transform: translate3d(-50%, 0, 0); } }
+
+/* ---------- Rolagem horizontal fixada (só desktop com movimento; senão vira carrossel com snap) ---------- */
+[data-mk-track] { display: flex; gap: var(--mk-track-gap, 24px); overflow-x: auto; scroll-snap-type: x mandatory; }
+[data-mk-track] > * { scroll-snap-align: start; flex: 0 0 auto; }
+.mk-h-on [data-mk-sticky] { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; display: flex; align-items: center; }
+.mk-h-on [data-mk-track] { overflow: visible; scroll-snap-type: none; will-change: transform; }
+
+/* ---------- Pilha de cartões (CSS puro) ---------- */
+[data-mk-stack] > * { position: sticky; top: calc(var(--mk-stack-top, 96px) + var(--mk-i, 0) * 16px); }
+
+/* ---------- Microinterações ---------- */
+[data-mk-magnetic], [data-mk-tilt] { transition: transform calc(var(--mk-dur-ui) * 2) var(--mk-ease-out); }
+[data-mk-tilt] { transform-style: preserve-3d; }
+.mk-cursor {
+  position: fixed; top: 0; left: 0; width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 50%;
+  background: var(--mk-cursor, currentColor); pointer-events: none; z-index: 9998; mix-blend-mode: difference;
+  transition: width var(--mk-dur-ui) var(--mk-ease-out), height var(--mk-dur-ui) var(--mk-ease-out), margin var(--mk-dur-ui) var(--mk-ease-out), opacity var(--mk-dur-ui);
+}
+.mk-cursor.mk-hover { width: 56px; height: 56px; margin: -28px 0 0 -28px; }
+[data-mk-progress] { transform-origin: 0 50%; transform: scaleX(0); }
+
+@media (prefers-reduced-motion: reduce) {
+  [data-mk-progress] { transform: none; display: none; }
+}
+
+/* ---------- Ligado à rolagem sem JS: CSS scroll-driven (ref. 13 §R1 e §S1) ----------
+ * data-mk-view="rise|scale|wipe|drift". O progresso segue a posição do elemento na tela (volta ao rolar
+ * para cima, como scrub). Sem suporte a animation-timeline, ou sem movimento, o elemento fica no estado final.
+ * Para "revela uma vez com duração fixa", use data-mk (IntersectionObserver) em vez deste. */
+@supports (animation-timeline: view()) {
+  .mk-motion [data-mk-view] { animation: linear both; animation-timeline: view(); animation-range: entry 0% entry 70%; }
+  .mk-motion [data-mk-view="rise"]  { animation-name: mk-v-rise; }
+  .mk-motion [data-mk-view="scale"] { animation-name: mk-v-scale; }
+  .mk-motion [data-mk-view="wipe"]  { animation-name: mk-v-wipe; }
+  .mk-motion [data-mk-view="drift"] { animation-name: mk-v-drift; animation-range: cover 0% cover 100%; }
+}
+@keyframes mk-v-rise  { from { opacity: 0; transform: translate3d(0, var(--mk-rise), 0); } }
+@keyframes mk-v-scale { from { opacity: 0; transform: scale(0.9); } }
+@keyframes mk-v-wipe  { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0 0 0 0); } }
+@keyframes mk-v-drift { from { transform: translate3d(0, calc(var(--mk-drift, 0.15) * 40vh), 0); } to { transform: translate3d(0, calc(var(--mk-drift, 0.15) * -40vh), 0); } }
+
+/* ---------- Loops ambientes (flutuar, girar, bolhas): marque o contêiner com data-mk-loop ----------
+ * Sem movimento permitido, sem JS ou fora da tela, os loops param. Dessincronize com delays negativos
+ * (ex.: animation-delay: -4s) em vez de começar todos juntos. */
+html:not(.mk-motion) [data-mk-loop], html:not(.mk-motion) [data-mk-loop] * { animation: none !important; }
+.mk-offscreen, .mk-offscreen * { animation-play-state: paused !important; }
+/* Pausa global (botão [data-mk-pausar]): para loops e marquees; o botão só aparece com movimento ligado. */
+.mk-pausado [data-mk-loop], .mk-pausado [data-mk-loop] *,
+.mk-pausado [data-mk-marquee] > .mk-marquee-track { animation-play-state: paused !important; }
+html:not(.mk-motion) [data-mk-pausar] { display: none; }
+
+/* ---------- Sem JS: <html class="no-js"> (o snippet tira a classe) ----------
+ * O kit não roda, então as cenas não trocam. Com as cores das cenas em --mk-bg/--mk-ink no seletor duplo
+ * (README), cada seção pinta a própria cena. */
+.no-js [data-mk-scene] { background: var(--mk-bg); color: var(--mk-ink); }
+
+
+.no-js [data-mk-scene] { background: var(--mk-bg); color: var(--mk-ink); }
+
+/* ============================================================
+   Dr. Vinícius Gennaro — consultório odontológico
+   Arco de cor: "Editorial com interrupção" (ref. 12 §5). Papel e tinta, os dois
+   tingidos de verde-pedra, cortados por uma faixa inteira em telha.
+   Bases medidas: papel #E4EEE7 = oklch(0.940 0.014 156)
+                  tinta #1E2A24 = oklch(0.272 0.020 163)
+                  faixa #D97A3A = oklch(0.674 0.141 52)  <- a cena que "é a cor"
+   Contraste medido: texto ≥ 5,10:1 em todas as cenas; UI ≥ 4,94:1.
+   Par tipográfico: Martel (serifada de peso) + Cabin (sans, corpo e UI).
+   Assinatura: a ficha incompleta — duas colunas comparando o que o cadastro do
+   Google mostra com o que uma página responderia. O endereço que falta nesta
+   demonstração é o próprio exemplo.
+   Nota de diferenciação: "Editorial com interrupção" também é o arco do Dr.
+   Guilherme Ramos Costa e da Clínica Boqueirão. Esta é verde-pedra e telha, com
+   outro par tipográfico e outra assinatura.
+   ============================================================ */
+:root{
+  --mk-ease-out: cubic-bezier(.18,.9,.32,1);
+  --mk-ease-inout: cubic-bezier(.645,.045,.355,1);
+  --mk-dur-ui: .22s; --mk-dur-reveal: .8s; --mk-dur-scene: 1.2s;
+  --mk-rise: 26px; --mk-stagger: .065s;
+
+  --serif: "Martel", "Iowan Old Style", Georgia, serif;
+  --sans: "Cabin", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+
+  --maxw: 64rem; --gutter: clamp(1rem, 4vw, 3.5rem); --header-h: 4.5rem;
+
+  --mk-bg:#E4EEE7; --mk-ink:#1E2A24; --dim:#4C5B53; --line:#CBDBD1;
+  --btn-bg:#1E2A24; --btn-ink:#E4EEE7; --ring:#A8471A;
+}
+:is(html[data-mk-scene="papel"], .no-js [data-mk-scene="papel"], [data-mk-scene="papel"]){
+  --mk-bg:#E4EEE7; --mk-ink:#1E2A24; --dim:#4C5B53; --line:#CBDBD1;
+  --btn-bg:#1E2A24; --btn-ink:#E4EEE7; --ring:#A8471A;
+}
+:is(html[data-mk-scene="tinta"], .no-js [data-mk-scene="tinta"], [data-mk-scene="tinta"]){
+  --mk-bg:#1E2A24; --mk-ink:#E6EDE8; --dim:#A5BAAF; --line:#35463E;
+  --btn-bg:#E6EDE8; --btn-ink:#1E2A24; --ring:#E8A06A;
+}
+:is(html[data-mk-scene="faixa"], .no-js [data-mk-scene="faixa"], [data-mk-scene="faixa"]){
+  --mk-bg:#D97A3A; --mk-ink:#2E1104; --dim:#3D1806; --line:#B55F28;
+  --btn-bg:#2E1104; --btn-ink:#FBEDE2; --ring:#2E1104;
+}
+section[data-mk-scene], footer[data-mk-scene]{background:var(--mk-bg); color:var(--mk-ink)}
+
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0; font-family:var(--sans); font-size:clamp(1rem,.96rem + .2vw,1.06rem);
+  line-height:1.64; background:var(--mk-bg); color:var(--mk-ink); -webkit-font-smoothing:antialiased}
+main{overflow-x:clip}
+::selection{background:var(--btn-bg); color:var(--btn-ink)}
+:focus-visible{outline:3px solid var(--ring); outline-offset:3px; border-radius:2px}
+
+h1,h2,h3{font-family:var(--serif); font-weight:600; line-height:1.22; letter-spacing:-.012em; margin:0}
+h1{font-size:clamp(1.85rem,1.35rem + 2.8vw,2.95rem)}
+h2{font-size:clamp(1.5rem,1.22rem + 1.7vw,2.25rem)}
+h3{font-size:clamp(1.02rem,1rem + .4vw,1.2rem)}
+p{margin:0}
+
+.wrap{max-width:var(--maxw); margin-inline:auto; padding-inline:var(--gutter)}
+section{padding-block:clamp(3.5rem,7vw,6.5rem)}
+section[id]{scroll-margin-top:calc(var(--header-h) + 1rem)}
+section[data-mk-scene="papel"] + section[data-mk-scene="papel"]{padding-top:0}
+.eyebrow{font-size:.72rem; text-transform:uppercase; letter-spacing:.18em; font-weight:600; color:var(--dim); margin-bottom:1.1rem; text-wrap:balance}
+.lede{font-size:clamp(1.04rem,1rem + .42vw,1.22rem); color:var(--dim); max-width:47ch; text-wrap:pretty}
+
+.demo-bar{background:#141D18; color:#E6EDE8; text-align:center; font-size:.8rem; line-height:1.5; padding:.75rem var(--gutter)}
+.demo-bar b{color:#E8A06A; font-weight:700}
+
+.btn{display:inline-flex; align-items:center; gap:.55rem; justify-content:center;
+  background:var(--btn-bg); color:var(--btn-ink); text-decoration:none;
+  font-weight:600; font-size:.95rem; padding:.9rem 1.45rem; border-radius:4px; border:1px solid transparent;
+  transition:transform var(--mk-dur-ui) var(--mk-ease-out), filter var(--mk-dur-ui) var(--mk-ease-out)}
+.btn:hover{transform:translateY(-2px); filter:brightness(1.07)}
+.btn:active{transform:translateY(0)}
+.btn .arrow{transition:transform var(--mk-dur-ui) var(--mk-ease-out)}
+.btn:hover .arrow{transform:translateX(4px)}
+.btn--ghost{background:transparent; color:var(--mk-ink); border-color:var(--line)}
+.btn--ghost:hover{border-color:var(--mk-ink); filter:none}
+.ulink{color:inherit; text-decoration:none; background-image:linear-gradient(currentColor,currentColor); background-size:0 1px; background-repeat:no-repeat; background-position:0 100%; transition:background-size var(--mk-dur-ui) var(--mk-ease-out)}
+.ulink:hover{background-size:100% 1px}
+
+.site-head{position:sticky; top:0; z-index:40; min-height:var(--header-h); padding-block:.55rem;
+  display:flex; align-items:center; background:var(--mk-bg); border-bottom:1px solid var(--line);
+  transition:background-color var(--mk-dur-scene) var(--mk-ease-inout), border-color var(--mk-dur-scene) var(--mk-ease-inout)}
+.site-head .wrap{display:flex; align-items:center; justify-content:space-between; gap:1rem; width:100%}
+.brand{font-family:var(--serif); font-size:clamp(.9rem,.84rem + .32vw,1.06rem); font-weight:600; text-decoration:none; color:var(--mk-ink); line-height:1.2}
+.brand small{display:block; font-family:var(--sans); font-size:.55rem; letter-spacing:.14em; text-transform:uppercase; color:var(--dim); margin-top:.15rem; font-weight:600}
+.site-head nav{display:none; gap:1.4rem; font-size:.88rem}
+@media (min-width:64rem){ .site-head nav{display:flex} }
+.site-head .btn{padding:.6rem 1.05rem; font-size:.86rem; white-space:nowrap}
+.skip{position:absolute; left:-9999px}
+.skip:focus{left:var(--gutter); top:.5rem; z-index:60; background:var(--btn-bg); color:var(--btn-ink); padding:.6rem 1rem; border-radius:6px}
+
+.hero{padding-top:clamp(2.5rem,5vw,4.5rem)}
+.hero h1{max-width:18ch}
+.hero .lede{margin-top:1.4rem}
+.hero-cta{display:flex; flex-wrap:wrap; gap:.7rem; margin-top:2rem}
+.hero-fatos{margin-top:2.25rem; padding-top:1.4rem; border-top:1px solid var(--line); display:grid; gap:.4rem 2.5rem; grid-template-columns:1fr; font-size:.92rem; color:var(--dim)}
+@media (min-width:44rem){ .hero-fatos{grid-template-columns:repeat(3,auto); justify-content:start} }
+.hero-fatos b{display:block; color:var(--mk-ink); font-weight:600; font-size:1rem}
+
+/* --- ASSINATURA: a ficha incompleta ---
+ * Duas colunas. À esquerda, o que o cadastro do Google mostra; à direita, o que
+ * a página responderia. As linhas da direita entram por último, uma a uma.
+ * Sem movimento, as duas colunas já nascem completas. */
+.ficha{display:grid; gap:1.75rem; margin-top:2.5rem}
+@media (min-width:52rem){ .ficha{grid-template-columns:repeat(2,1fr); gap:2.25rem} }
+.ficha-col h3{margin-bottom:.35rem}
+.ficha-col > p{color:var(--dim); font-size:.88rem; margin-bottom:1.1rem}
+.itens{list-style:none; margin:0; padding:0; display:grid; gap:.1rem}
+.itens li{padding:.7rem 0; border-bottom:1px solid var(--line); font-size:.95rem; display:flex; gap:.7rem; align-items:baseline}
+.itens li::before{content:"—"; color:var(--dim); flex:0 0 auto}
+.ficha-col--pagina .itens li::before{content:"✓"; color:var(--ring); font-weight:700}
+.ficha-nota{margin-top:1.75rem; color:var(--dim); font-size:.92rem; max-width:46ch}
+@supports (animation-timeline: view()){
+  .mk-motion .ficha-col--pagina .itens li{animation:entraLinha linear both; animation-timeline:view(); animation-range:entry 12% cover 48%}
+  .mk-motion .ficha-col--pagina .itens li:nth-child(2){animation-range:entry 16% cover 52%}
+  .mk-motion .ficha-col--pagina .itens li:nth-child(3){animation-range:entry 20% cover 56%}
+  .mk-motion .ficha-col--pagina .itens li:nth-child(4){animation-range:entry 24% cover 60%}
+  .mk-motion .ficha-col--pagina .itens li:nth-child(5){animation-range:entry 28% cover 64%}
+  @keyframes entraLinha{ from{ transform:translateX(-18px); opacity:0 } to{ transform:none; opacity:1 } }
+}
+
+.identificacao{border:2px dashed var(--line); border-radius:6px; padding:clamp(1.25rem,3vw,1.9rem)}
+.identificacao .tag{display:inline-block; font-size:.68rem; text-transform:uppercase; letter-spacing:.16em; font-weight:700; color:var(--mk-bg); background:var(--mk-ink); padding:.3rem .6rem; border-radius:3px; margin-bottom:.9rem}
+.identificacao p{color:var(--dim); font-size:.92rem; max-width:56ch}
+.identificacao .modelo{font-family:var(--sans); font-weight:600; font-size:.9rem; line-height:2; color:var(--mk-ink); margin-top:1rem; letter-spacing:.03em}
+.identificacao .vazio{display:inline-block; min-width:7ch; border-bottom:2px solid var(--line)}
+
+.corte{text-align:center; padding-block:clamp(3rem,7vw,5rem)}
+.corte h2{max-width:24ch; margin-inline:auto}
+.corte p{margin:1.2rem auto 0; max-width:50ch; color:var(--dim)}
+
+.passos{list-style:none; margin:2.25rem 0 0; padding:0; display:grid; gap:1.25rem; counter-reset:p}
+@media (min-width:52rem){ .passos{grid-template-columns:repeat(3,1fr); gap:1.5rem} }
+.passo{border-top:2px solid var(--ring); padding-top:1.1rem; counter-increment:p; display:flex; flex-direction:column; gap:.55rem}
+.passo::before{content:counter(p,decimal-leading-zero); font-family:var(--serif); font-size:1.75rem; line-height:1; color:var(--ring)}
+.passo p{color:var(--dim); font-size:.94rem}
+
+.blocos{display:grid; gap:1.5rem; margin-top:2.25rem}
+@media (min-width:48rem){ .blocos{grid-template-columns:repeat(2,1fr); gap:2rem} }
+.bloco h3{margin-bottom:.45rem}
+.bloco p, .bloco address{color:var(--dim); font-size:.95rem; font-style:normal; line-height:1.75}
+
+.faq{margin-top:2.25rem; max-width:48rem}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{cursor:pointer; padding:1.1rem 2.5rem 1.1rem 0; position:relative; font-weight:600; font-size:1rem; list-style:none}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:""; position:absolute; right:.4rem; top:1.45rem; width:.62rem; height:.62rem; border-right:2px solid var(--dim); border-bottom:2px solid var(--dim); transform:rotate(45deg); transition:transform var(--mk-dur-ui) var(--mk-ease-out)}
+.faq details[open] summary::after{transform:rotate(-135deg)}
+.faq .answer{padding:0 0 1.3rem; color:var(--dim); max-width:62ch}
+
+.final{text-align:center}
+.final h2{max-width:21ch; margin-inline:auto}
+.final .lede{margin:1.2rem auto 0}
+.final .hero-cta{justify-content:center}
+.site-foot{border-top:1px solid var(--line); padding:2.75rem 0 4rem; font-size:.88rem; color:var(--dim)}
+.site-foot .wrap{display:grid; gap:1.6rem}
+@media (min-width:52rem){ .site-foot .wrap{grid-template-columns:1fr 1fr; align-items:start} }
+.site-foot a{color:var(--mk-ink)}
+.demo-note{margin-top:.9rem; padding:1rem 1.1rem; border:1px dashed var(--line); border-radius:6px; font-size:.81rem; line-height:1.55}
+</style>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Dentist",
+  "name": "Dr. Vinícius Gennaro",
+  "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Praia Grande",
+    "addressRegion": "SP",
+    "addressCountry": "BR"
+  },
+  "telephone": "+5513991948706"
+}
+</script>
+</head>
+
+<body>
+<a class="skip" href="#conteudo">Ir para o conteúdo</a>
+
+<div class="demo-bar" role="note">
+  <b>Demonstração.</b> Página de exemplo, feita para avaliação. Não foi aprovada nem
+  publicada pelo profissional, e os dados ainda não foram confirmados com ele.
+</div>
+
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="#inicio">Dr. Vinícius Gennaro<small>Odontologia &middot; Praia Grande</small></a>
+    <nav aria-label="Seções da página">
+      <a class="ulink" href="#ficha">O que falta</a>
+      <a class="ulink" href="#marcar">Como marcar</a>
+      <a class="ulink" href="#perguntas">Perguntas</a>
+    </nav>
+    <a class="btn" href="https://wa.me/5513991948706" target="_blank" rel="noopener">WhatsApp</a>
+  </div>
+</header>
+
+<main id="conteudo">
+
+  <section class="hero" id="inicio" data-mk-scene="papel">
+    <div class="wrap">
+      <p class="eyebrow" data-mk="fade">Consultório odontológico &middot; Praia Grande</p>
+      <h1 data-mk="split-words" data-pattern="L1">Hoje, quem procura encontra um cadastro. Não um endereço.</h1>
+      <p class="lede" data-mk="rise" data-mk-delay="0.15">
+        O caminho até o consultório termina no WhatsApp, e tudo o que a pessoa queria saber
+        antes de chamar continua na cabeça dela.
+      </p>
+      <div class="hero-cta" data-mk="rise" data-mk-delay="0.25">
+        <a class="btn" href="https://wa.me/5513991948706" target="_blank" rel="noopener">Falar pelo WhatsApp <span class="arrow" aria-hidden="true">&rarr;</span></a>
+        <a class="btn btn--ghost" href="#ficha">Ver o que falta</a>
+      </div>
+      <div class="hero-fatos" data-mk="fade" data-mk-delay="0.4">
+        <span><b>Praia Grande</b>endereço a confirmar</span>
+        <span><b>(13) 99194-8706</b>WhatsApp do consultório</span>
+        <span><b>A combinar</b>horários não confirmados</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="ficha" data-mk-scene="papel">
+    <div class="wrap">
+      <p class="eyebrow" data-mk="fade">A assinatura desta página</p>
+      <h2 data-mk="rise">A ficha incompleta.</h2>
+      <p class="lede" data-mk="rise" data-mk-delay="0.1" style="margin-top:1.1rem">
+        À esquerda, o que um cadastro de buscador entrega. À direita, o que uma página
+        responde. A diferença entre as duas colunas é a conversa que não precisa acontecer.
+      </p>
+      <div class="ficha">
+        <div class="ficha-col">
+          <h3>O que o cadastro mostra</h3>
+          <p>É o que existe hoje, e é pouco.</p>
+          <ul class="itens">
+            <li>O nome</li>
+            <li>Um telefone</li>
+            <li>A nota e a quantidade de avaliações</li>
+            <li>Um botão que abre o WhatsApp</li>
+          </ul>
+        </div>
+        <div class="ficha-col ficha-col--pagina" data-pattern="R2">
+          <h3>O que a página responde</h3>
+          <p>Antes de a pessoa mandar a primeira mensagem.</p>
+          <ul class="itens">
+            <li>Onde fica, com ponto de referência</li>
+            <li>Os dias e horários de atendimento</li>
+            <li>Como é a primeira consulta e quanto tempo leva</li>
+            <li>O que levar no dia</li>
+            <li>A identificação que o conselho exige</li>
+          </ul>
+        </div>
+      </div>
+      <p class="ficha-nota" data-mk="rise">
+        Esta demonstração é a prova do próprio argumento: o endereço do consultório não está
+        aqui porque eu não consegui confirmá-lo em lugar nenhum. É exatamente o que acontece
+        com quem procura você.
+      </p>
+    </div>
+  </section>
+
+  <section class="corte" id="naodiz" data-mk-scene="faixa">
+    <div class="wrap">
+      <h2 data-mk="rise">O que esta página não vai dizer, e o motivo.</h2>
+      <p data-mk="rise" data-mk-delay="0.1">
+        Sem preço, sem forma de pagamento e sem imagem de antes e depois. O Código de Ética
+        Odontológica veda os três na publicidade, e a demonstração segue a leitura mais
+        restritiva. A redação do art. 44 foi alterada pela Resolução CFO-271/2025, cujo texto
+        não foi possível conferir: confirme a versão vigente com o CRO-SP antes de publicar.
+      </p>
+    </div>
+  </section>
+
+  <section id="identificacao" data-mk-scene="tinta">
+    <div class="wrap">
+      <div class="identificacao" data-mk="rise">
+        <span class="tag">Falta preencher</span>
+        <h3>A identificação que o conselho exige</h3>
+        <p>
+          O Capítulo XVI do Código de Ética Odontológica (Resolução CFO-118/2012) exige que o
+          anúncio traga o nome do profissional e o número de inscrição no CRO. Este bloco é o
+          lugar disso. Está em branco porque o número ainda não foi confirmado com ele.
+        </p>
+        <p class="modelo">
+          Dr. Vinícius Gennaro<br>
+          <strong>CIRURGIÃO-DENTISTA</strong> &mdash; CRO-SP <span class="vazio" aria-label="a preencher"></span><br>
+          Especialidade &mdash; registro nº <span class="vazio" aria-label="a preencher"></span>
+        </p>
+        <p style="margin-top:.8rem">
+          A segunda linha só entra com especialidade registrada no CRO. Por isso esta página
+          não anuncia nenhuma área nem lista procedimento: sem o registro, não há
+          especialidade a anunciar.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section id="marcar" data-mk-scene="papel">
+    <div class="wrap">
+      <p class="eyebrow" data-mk="fade">Como marcar</p>
+      <h2 data-mk="rise">Três passos, e o que esperar em cada um.</h2>
+      <ol class="passos" data-mk-stagger data-pattern="R2">
+        <li class="passo" data-mk="rise">
+          <h3>Você manda mensagem</h3>
+          <p>Pelo WhatsApp do consultório. Tenha em mãos o nome completo e a data de
+             nascimento.</p>
+        </li>
+        <li class="passo" data-mk="rise">
+          <h3>O horário é combinado</h3>
+          <p>Você recebe o dia e a hora. Para remarcar, avise pelo mesmo canal com
+             antecedência.</p>
+        </li>
+        <li class="passo" data-mk="rise">
+          <h3>No dia</h3>
+          <p>Documento com foto e, se for retorno, os exames e as indicações da consulta
+             anterior.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="onde" data-mk-scene="papel">
+    <div class="wrap">
+      <p class="eyebrow" data-mk="fade">Onde e contato</p>
+      <h2 data-mk="rise">Praia Grande.</h2>
+      <div class="blocos" data-mk-stagger>
+        <div class="bloco" data-mk="rise">
+          <h3>Endereço</h3>
+          <p>
+            Ainda não está nesta página. Não consegui confirmar o endereço do consultório, e
+            esta demonstração não publica endereço sem confirmação. É a primeira linha a
+            preencher.
+          </p>
+        </div>
+        <div class="bloco" data-mk="rise">
+          <h3>Contato</h3>
+          <address>
+            WhatsApp: <a class="ulink" href="https://wa.me/5513991948706" target="_blank" rel="noopener">(13) 99194-8706</a><br>
+            O mesmo número do cadastro do Google
+          </address>
+          <p style="margin-top:.6rem">
+            Horários e convênios também ficam de fora, pelo mesmo motivo.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="perguntas" data-mk-scene="papel">
+    <div class="wrap">
+      <p class="eyebrow" data-mk="fade">Perguntas</p>
+      <h2 data-mk="rise">O que dá para responder hoje.</h2>
+      <div class="faq" data-mk="rise">
+        <details>
+          <summary>Onde fica o consultório?</summary>
+          <div class="answer">Em Praia Grande. O endereço exato não está publicado aqui
+            porque não foi confirmado — é a informação que mais falta nesta demonstração, e
+            a primeira a entrar.</div>
+        </details>
+        <details>
+          <summary>Quanto custa?</summary>
+          <div class="answer">A página não informa preço, e isso é deliberado: o Código de
+            Ética Odontológica proíbe divulgar preço e forma de pagamento na publicidade.
+            Pergunte pelo WhatsApp.</div>
+        </details>
+        <details>
+          <summary>Quais procedimentos são feitos?</summary>
+          <div class="answer">Esta demonstração não lista nenhum. Especialidade odontológica
+            só pode ser anunciada com o registro correspondente no CRO, e esse dado ainda não
+            foi confirmado.</div>
+        </details>
+        <details>
+          <summary>Atende convênio?</summary>
+          <div class="answer">Ainda não confirmado. Pergunte pelo WhatsApp antes de marcar,
+            e tenha a carteirinha em mãos.</div>
+        </details>
+        <details>
+          <summary>Quais os horários?</summary>
+          <div class="answer">Não estão publicados aqui porque não foram confirmados. A
+            demonstração não publica horário sem confirmação.</div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="final" id="contato" data-mk-scene="tinta">
+    <div class="wrap">
+      <h2 data-mk="rise">Mande a mensagem e combine o horário.</h2>
+      <p class="lede" data-mk="rise" data-mk-delay="0.1">
+        Nome completo e data de nascimento por perto resolvem a conversa em menos tempo.
+      </p>
+      <div class="hero-cta" data-mk="rise" data-mk-delay="0.2">
+        <a class="btn" href="https://wa.me/5513991948706" target="_blank" rel="noopener">(13) 99194-8706 <span class="arrow" aria-hidden="true">&rarr;</span></a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot" data-mk-scene="tinta">
+  <div class="wrap">
+    <div>
+      <p style="color:var(--mk-ink); font-weight:600; line-height:1.9">
+        Dr. Vinícius Gennaro<br>
+        Praia Grande/SP
+      </p>
+      <p style="margin-top:.7rem">Conteúdo informativo; não substitui consulta, diagnóstico ou tratamento.</p>
+      <p style="margin-top:.7rem">
+        Inscrição no CRO: a confirmar (Código de Ética Odontológica, Capítulo XVI).
+      </p>
+    </div>
+    <div>
+      <div class="demo-note">
+        <strong style="color:var(--mk-ink)">Demonstração.</strong> Página de exemplo feita
+        para o profissional avaliar. Endereço, horários, convênios, procedimentos, preços e
+        fotos não aparecem porque não foram confirmados ou são vedados na publicidade
+        odontológica. Nenhum número foi inventado e nenhuma avaliação de paciente foi
+        reproduzida.
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+var SITE = {
+  nome: "Vinicius Gennaro",
+  cidade: "Praia Grande/SP",
+  whatsapp: "5513991948706",
+
+  /* --- bloqueiam a publicacao (Codigo de Etica Odontologica, Cap. XVI) --- */
+  cro: null,
+  especialidade: null,
+
+  /* --- nao confirmados: a UI omite --- */
+  endereco: null,          /* a informacao que mais falta; e o exemplo da assinatura */
+  horarios: null,
+  convenios: null,
+  procedimentos: null,
+  cnpj: null,
+
+  /* --- vedados na publicidade odontologica --- */
+  precos: false,
+  formasDePagamento: false,
+  antesEDepois: false,
+
+  /* --- deliberadamente ausentes --- */
+  avaliacoesDePacientes: false,
+  fotos: false
+};
+
+/* ===== motion kit (embutido) ===== */
+/*!
+ * motion-kit.js — movimento 2D por atributos data-mk-* (ref. 12 da skill landing-page-architect).
+ * Sem dependências. Usa Lenis (rolagem suave) e GSAP/ScrollTrigger se já estiverem carregados na página.
+ * Funciona em HTML único (inclusive aberto do disco), Astro, WordPress, Laravel/Blade e embeds do Webflow.
+ *
+ * 1) No <head>, ANTES do CSS, cole o snippet de README.md ("Instalação"). Ele não fica aqui porque a tag de
+ *    fechamento de script dentro deste comentário quebraria o HTML único quando o kit é embutido inline.
+ * 2) motion-kit.css no <head>; motion-kit.js no fim do <body> (depois de Lenis/GSAP, se usar).
+ * 3) Marque o HTML (lista completa no README.md desta pasta).
+ *
+ * Garantias: conteúdo nunca fica escondido sem JS; redução de movimento e economia de dados desligam
+ * deslocamento, parallax, rolagem suave e cursor; cores das cenas continuam (cor não é movimento).
+ */
+(function () {
+  "use strict";
+  var doc = document.documentElement;
+  var motion = doc.classList.contains("mk-motion");
+  var finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+  var vh = window.innerHeight;
+  var lenis = null;
+  var clamp = function (v, a, b) { return Math.min(b, Math.max(a, v)); };
+  var $ = function (sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); };
+
+  /* ---------- Texto dividido (palavras ou letras) com máscara ---------- */
+  function split(el) {
+    if (el.dataset.mkSplitDone) return;
+    el.dataset.mkSplitDone = "1";
+    var chars = el.dataset.mk === "split-chars";
+    var i = 0;
+    if (chars) el.setAttribute("aria-label", el.textContent.replace(/\s+/g, " ").trim());
+    var walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, null);
+    var nodes = [];
+    while (walker.nextNode()) nodes.push(walker.currentNode);
+    nodes.forEach(function (node) {
+      var parts = node.nodeValue.split(/(\s+)/);
+      var frag = document.createDocumentFragment();
+      parts.forEach(function (part) {
+        if (!part) return;
+        if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(part)); return; }
+        var word = document.createElement("span");
+        word.className = "mk-word";
+        if (chars) word.setAttribute("aria-hidden", "true");
+        var pieces = chars ? Array.from(part) : [part];
+        pieces.forEach(function (p) {
+          var piece = document.createElement("span");
+          piece.className = "mk-piece";
+          piece.style.setProperty("--mk-i", i++);
+          piece.textContent = p;
+          word.appendChild(piece);
+        });
+        frag.appendChild(word);
+      });
+      node.parentNode.replaceChild(frag, node);
+    });
+  }
+
+  /* ---------- Revelações ao entrar na tela ---------- */
+  function setupReveals() {
+    $("[data-mk-stagger]").forEach(function (parent) {
+      $(":scope > [data-mk]", parent).forEach(function (child, i) { child.style.setProperty("--mk-i", i); });
+    });
+    var els = $("[data-mk]");
+    els.forEach(function (el) {
+      if (/^split/.test(el.dataset.mk)) split(el);
+      if (el.dataset.mkDelay) {
+        var d = parseFloat(el.dataset.mkDelay) + "s";
+        el.style.transitionDelay = d;
+        $(".mk-piece", el).forEach(function (p) {
+          p.style.transitionDelay = "calc(" + d + " + var(--mk-i, 0) * var(--mk-stagger))";
+        });
+      }
+    });
+    if (!motion) { els.forEach(function (el) { el.classList.add("mk-in"); }); return; }
+    if (!("IntersectionObserver" in window)) { els.forEach(function (el) { el.classList.add("mk-in"); }); return; }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add("mk-in"); io.unobserve(e.target); }
+      });
+    }, { rootMargin: "0px 0px -8% 0px", threshold: 0.12 });
+    // O Chrome desconta o clip-path do próprio alvo: um elemento em inset(100%) tem área visível zero e
+    // nunca "entra". Para clip e clip-x, observe o primeiro ancestral sem recorte e revele por ele.
+    var CLIPPED = /^clip(-x)?$/;
+    var proxies = new Map();
+    var pio = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        (proxies.get(e.target) || []).forEach(function (el) { el.classList.add("mk-in"); });
+        proxies.delete(e.target); pio.unobserve(e.target);
+      });
+    }, { rootMargin: "0px 0px -8% 0px", threshold: 0 });
+    els.forEach(function (el) {
+      if (!CLIPPED.test(el.dataset.mk)) { io.observe(el); return; }
+      var p = el.parentElement;
+      while (p && p !== document.body && CLIPPED.test((p.dataset && p.dataset.mk) || "")) p = p.parentElement;
+      if (!p) { el.classList.add("mk-in"); return; }
+      if (!proxies.has(p)) { proxies.set(p, []); pio.observe(p); }
+      proxies.get(p).push(el);
+    });
+  }
+
+  /* ---------- Cenas de cor (valem também sem movimento) ---------- */
+  function setupScenes() {
+    var scenes = $("[data-mk-scene]");
+    if (!scenes.length) return;
+    doc.dataset.mkScene = scenes[0].dataset.mkScene;
+    if (!("IntersectionObserver" in window)) return;
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.isIntersecting) doc.dataset.mkScene = e.target.dataset.mkScene; });
+    }, { rootMargin: "-50% 0px -50% 0px", threshold: 0 });
+    scenes.forEach(function (s) { io.observe(s); });
+  }
+
+  /* ---------- Contadores (só números reais; o HTML já traz o valor final) ---------- */
+  function setupCounters() {
+    if (!motion || !("IntersectionObserver" in window)) return;
+    $("[data-mk-count]").forEach(function (el) {
+      var target = parseFloat(el.dataset.mkCount);
+      if (isNaN(target)) return;
+      var decimals = parseInt(el.dataset.mkDecimals || "0", 10);
+      var fmt = new Intl.NumberFormat("pt-BR", { minimumFractionDigits: decimals, maximumFractionDigits: decimals });
+      var prefix = el.dataset.mkPrefix || "", suffix = el.dataset.mkSuffix || "";
+      var finalText = el.textContent;
+      el.textContent = prefix + fmt.format(0) + suffix;
+      var io = new IntersectionObserver(function (entries) {
+        if (!entries[0].isIntersecting) return;
+        io.disconnect();
+        var start = performance.now(), dur = 1600;
+        (function tick(now) {
+          var t = clamp((now - start) / dur, 0, 1), k = 1 - Math.pow(1 - t, 3);
+          el.textContent = t < 1 ? prefix + fmt.format(target * k) + suffix : finalText;
+          if (t < 1) requestAnimationFrame(tick);
+        })(start);
+      }, { threshold: 0.6 });
+      io.observe(el);
+    });
+  }
+
+  /* ---------- Marquee ---------- */
+  function setupMarquees() {
+    $("[data-mk-marquee]").forEach(function (box) {
+      if (box.querySelector(".mk-marquee-track")) return;
+      var track = document.createElement("div");
+      track.className = "mk-marquee-track";
+      while (box.firstChild) track.appendChild(box.firstChild);
+      box.appendChild(track);
+      if (box.dataset.mkMarquee) box.style.setProperty("--mk-marquee-dur", box.dataset.mkMarquee + "s");
+      if (!motion) return;
+      var clone = document.createElement("div");
+      clone.setAttribute("aria-hidden", "true");
+      clone.style.display = "contents";
+      Array.prototype.forEach.call(track.children, function (c) {
+        var cc = c.cloneNode(true);
+        $("a, button, input, [tabindex]", cc).forEach(function (f) { f.setAttribute("tabindex", "-1"); });
+        if (cc.matches && cc.matches("a, button")) cc.setAttribute("tabindex", "-1");
+        clone.appendChild(cc);
+      });
+      track.appendChild(clone);
+    });
+    $("[data-mk-marquee-toggle]").forEach(function (btn) {
+      var target = document.getElementById(btn.getAttribute("aria-controls"));
+      if (!target) return;
+      if (!motion) { btn.hidden = true; return; }
+      btn.addEventListener("click", function () {
+        var paused = target.classList.toggle("mk-paused");
+        btn.setAttribute("aria-pressed", paused ? "true" : "false");
+      });
+    });
+  }
+
+  /* ---------- Pausa global (WCAG 2.2.2): botão [data-mk-pausar] → <html class="mk-pausado"> ----------
+   * Para os loops CSS ([data-mk-loop]), os marquees e os vídeos [data-mk-autopause], e lembra a escolha
+   * (localStorage "mk-pausado"; o snippet do <head> a aplica antes da pintura). Loops seus em JS (GSAP com
+   * repeat: -1, canvas, WebGL) leem MK.pausado ou ouvem o evento "mk:pausa" no document. Animações presas à
+   * rolagem não param: quem move é a pessoa. */
+  var CHAVE_PAUSA = "mk-pausado";
+  function pausado() { return doc.classList.contains("mk-pausado"); }
+  function aplicarPausa(p, lembrar) {
+    doc.classList.toggle("mk-pausado", p);
+    if (lembrar) { try { localStorage.setItem(CHAVE_PAUSA, p ? "1" : "0"); } catch (e) {} }
+    $("[data-mk-pausar]").forEach(function (btn) {
+      btn.setAttribute("aria-pressed", p ? "true" : "false");
+      var rot = p ? (btn.dataset.mkTxtRetomar || "Retomar animações") : (btn.dataset.mkTxtPausar || "Pausar animações");
+      var alvo = btn.querySelector("[data-mk-pausar-texto]");
+      if (alvo) alvo.textContent = rot;
+      else if (!btn.children.length) btn.textContent = rot;
+      else btn.setAttribute("aria-label", rot);
+    });
+    $("video[data-mk-autopause]").forEach(function (v) {
+      if (p) v.pause();
+      else if (motion && v.hasAttribute("autoplay") && !v.classList.contains("mk-offscreen")) { var r = v.play(); if (r && r.catch) r.catch(function () {}); }
+    });
+    try { document.dispatchEvent(new CustomEvent("mk:pausa", { detail: { pausado: p } })); } catch (e) {}
+  }
+  function setupPausa() {
+    var bts = $("[data-mk-pausar]");
+    if (!motion) { bts.forEach(function (b) { b.hidden = true; }); return; }
+    bts.forEach(function (btn) { btn.addEventListener("click", function () { aplicarPausa(!pausado(), true); }); });
+    aplicarPausa(pausado(), false);
+  }
+
+  /* ---------- Pausa fora da tela: loops, marquees e vídeos com data-mk-autopause ---------- */
+  function setupOffscreen() {
+    if (!("IntersectionObserver" in window)) return;
+    var els = $("[data-mk-loop], [data-mk-marquee], video[data-mk-autopause]");
+    if (!els.length) return;
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        e.target.classList.toggle("mk-offscreen", !e.isIntersecting);
+        if (e.target.tagName === "VIDEO") {
+          if (!e.isIntersecting) e.target.pause();
+          else if (motion && !pausado() && e.target.hasAttribute("autoplay")) { var p = e.target.play(); if (p && p.catch) p.catch(function () {}); }
+        }
+      });
+    }, { rootMargin: "100px 0px" });
+    els.forEach(function (el) { io.observe(el); });
+  }
+
+  /* ---------- Rolagem horizontal fixada ---------- */
+  var horizontals = [];
+  function setupHorizontals() {
+    horizontals = $("[data-mk-horizontal]").map(function (section) {
+      var sticky = section.querySelector("[data-mk-sticky]");
+      var track = section.querySelector("[data-mk-track]");
+      if (!sticky || !track) return null;
+      var h = { section: section, sticky: sticky, track: track, distance: 0, on: false };
+      track.addEventListener("focusin", function (e) {
+        if (!h.on) return;
+        var item = e.target.closest("[data-mk-track] > *") || e.target;
+        var p = clamp(item.offsetLeft / h.distance, 0, 1);
+        var top = section.getBoundingClientRect().top + window.scrollY + p * h.distance;
+        if (lenis) lenis.scrollTo(top, { immediate: true }); else window.scrollTo({ top: top, behavior: "instant" });
+      });
+      return h;
+    }).filter(Boolean);
+    measureHorizontals();
+  }
+  function measureHorizontals() {
+    horizontals.forEach(function (h) {
+      var want = motion && window.innerWidth >= 1024;
+      h.section.classList.toggle("mk-h-on", want);
+      h.on = want;
+      if (!want) { h.section.style.height = ""; h.track.style.transform = ""; return; }
+      h.distance = Math.max(0, h.track.scrollWidth - h.sticky.clientWidth);
+      h.section.style.height = h.distance + window.innerHeight + "px";
+    });
+  }
+
+  /* ---------- Atualizações ligadas à rolagem (parallax, traço SVG, horizontal, progresso) ---------- */
+  var parallax = [], draws = [], progressBars = [], scrubs = [], ticking = false;
+
+  /* ---------- Fallback do scrub em CSS (navegador sem animation-timeline, ex.: Firefox) ----------
+   * <section data-mk-scrub> é a seção alta (o "contain" da view-timeline). Dentro dela, cada
+   * [data-mk-scrub-anim="nome-do-keyframes"] com data-mk-range="0.25 0.5" (frações do trecho fixo) é
+   * tocado por WAAPI conforme a rolagem. Com suporte nativo, o kit não faz nada: o CSS manda.
+   * Escreva as regras nativas sob :not(.mk-scrub-js) para não animar duas vezes. */
+  function keyframesPorNome() {
+    var mapa = {};
+    Array.prototype.forEach.call(document.styleSheets, function (ss) {
+      var regras; try { regras = ss.cssRules; } catch (e) { return; }
+      (function visita(rs) { Array.prototype.forEach.call(rs || [], function (r) {
+        if (r.type === 7) mapa[r.name] = r; else if (r.cssRules) visita(r.cssRules);
+      }); })(regras);
+    });
+    return mapa;
+  }
+  function resolveVars(valor, el) {
+    var cs = getComputedStyle(el);
+    for (var i = 0; i < 5 && /var\(/.test(valor); i++) {
+      valor = valor.replace(/var\(\s*(--[\w-]+)\s*(?:,\s*([^()]*))?\)/g, function (m, nome, reserva) {
+        var v = cs.getPropertyValue(nome).trim(); return v || (reserva || "").trim();
+      });
+    }
+    return valor;
+  }
+  function framesDe(regra, el) {
+    var out = [];
+    Array.prototype.forEach.call(regra.cssRules, function (k) {
+      var props = {};
+      for (var i = 0; i < k.style.length; i++) {
+        var p = k.style[i];
+        props[p.replace(/-([a-z])/g, function (m, c) { return c.toUpperCase(); })] = resolveVars(k.style.getPropertyValue(p), el);
+      }
+      k.keyText.split(",").forEach(function (t) {
+        t = t.trim(); var o = t === "from" ? 0 : t === "to" ? 1 : parseFloat(t) / 100;
+        out.push(Object.assign({ offset: o }, props));
+      });
+    });
+    return out.sort(function (a, b) { return a.offset - b.offset; });
+  }
+  function setupScrubFallback() {
+    var secs = $("[data-mk-scrub]");
+    if (!secs.length || !motion || typeof Element.prototype.animate !== "function") return;
+    var nativo = window.CSS && CSS.supports && CSS.supports("animation-timeline: view()") && !doc.hasAttribute("data-mk-scrub-fallback");
+    if (nativo) return;
+    doc.classList.add("mk-scrub-js");
+    var kf = keyframesPorNome();
+    scrubs = secs.map(function (sec) {
+      var itens = $("[data-mk-scrub-anim]", sec).map(function (el) {
+        var regra = kf[el.dataset.mkScrubAnim]; if (!regra) return null;
+        var r = (el.dataset.mkRange || "0 1").split(/\s+/).map(Number);
+        try {
+          var a = el.animate(framesDe(regra, el), { duration: 1000, fill: "both", easing: "linear" });
+          a.pause(); return { a: a, r0: r[0] || 0, r1: isNaN(r[1]) ? 1 : r[1] };
+        } catch (e) { return null; }
+      }).filter(Boolean);
+      return { sec: sec, itens: itens };
+    });
+  }
+  function setupScrollLinked() {
+    if (!motion) return;
+    parallax = $("[data-mk-parallax]").map(function (el) { return { el: el, speed: parseFloat(el.dataset.mkParallax) || 0.15 }; });
+    draws = $("[data-mk-draw]").map(function (path) {
+      if (typeof path.getTotalLength !== "function") return null;
+      var len = path.getTotalLength();
+      path.style.strokeDasharray = len;
+      path.style.strokeDashoffset = len;
+      var scope = path.closest("[data-mk-draw-scope]") || path.ownerSVGElement || path;
+      return { path: path, len: len, scope: scope };
+    }).filter(Boolean);
+    progressBars = $("[data-mk-progress]");
+    setupScrubFallback();
+    window.addEventListener("scroll", requestUpdate, { passive: true });
+    update();
+  }
+  function requestUpdate() { if (!ticking) { ticking = true; requestAnimationFrame(update); } }
+  function update() {
+    ticking = false;
+    parallax.forEach(function (p) {
+      var r = p.el.getBoundingClientRect();
+      if (r.bottom < -200 || r.top > vh + 200) return;
+      var offset = (r.top + r.height / 2 - vh / 2) * -p.speed;
+      p.el.style.transform = "translate3d(0," + offset.toFixed(1) + "px,0)";
+    });
+    draws.forEach(function (d) {
+      var r = d.scope.getBoundingClientRect();
+      var t = clamp((vh * 0.85 - r.top) / (r.height + vh * 0.35), 0, 1);
+      d.path.style.strokeDashoffset = (d.len * (1 - t)).toFixed(1);
+    });
+    horizontals.forEach(function (h) {
+      if (!h.on) return;
+      var r = h.section.getBoundingClientRect();
+      var t = clamp(-r.top / (h.distance || 1), 0, 1);
+      h.track.style.transform = "translate3d(" + (-t * h.distance).toFixed(1) + "px,0,0)";
+    });
+    scrubs.forEach(function (s) {
+      var r = s.sec.getBoundingClientRect();
+      var p = clamp(-r.top / Math.max(1, r.height - vh), 0, 1);
+      s.itens.forEach(function (it) {
+        var local = clamp((p - it.r0) / Math.max(0.0001, it.r1 - it.r0), 0, 1);
+        it.a.currentTime = local * 999.9;
+      });
+    });
+    if (progressBars.length) {
+      var max = document.documentElement.scrollHeight - vh;
+      var t = max > 0 ? clamp(window.scrollY / max, 0, 1) : 0;
+      progressBars.forEach(function (b) { b.style.transform = "scaleX(" + t.toFixed(4) + ")"; });
+    }
+  }
+
+  /* ---------- Microinterações: ímã, inclinação 3D e cursor ---------- */
+  function setupPointer() {
+    if (!motion || !finePointer) return;
+    $("[data-mk-magnetic]").forEach(function (el) {
+      var strength = parseFloat(el.dataset.mkMagnetic) || 0.3;
+      el.addEventListener("pointermove", function (e) {
+        var r = el.getBoundingClientRect();
+        var x = (e.clientX - r.left - r.width / 2) * strength, y = (e.clientY - r.top - r.height / 2) * strength;
+        el.style.transform = "translate3d(" + x.toFixed(1) + "px," + y.toFixed(1) + "px,0)";
+      });
+      el.addEventListener("pointerleave", function () { el.style.transform = ""; });
+    });
+    $("[data-mk-tilt]").forEach(function (el) {
+      var max = parseFloat(el.dataset.mkTilt) || 8;
+      el.addEventListener("pointermove", function (e) {
+        var r = el.getBoundingClientRect();
+        var x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
+        el.style.transform = "perspective(800px) rotateY(" + (x * max * 2).toFixed(2) + "deg) rotateX(" + (-y * max * 2).toFixed(2) + "deg)";
+      });
+      el.addEventListener("pointerleave", function () { el.style.transform = ""; });
+    });
+    if (document.body.hasAttribute("data-mk-cursor")) {
+      var dot = document.createElement("div");
+      dot.className = "mk-cursor";
+      dot.setAttribute("aria-hidden", "true");
+      document.body.appendChild(dot);
+      var tx = -100, ty = -100, cx = -100, cy = -100, running = false;
+      var loop = function () {
+        cx += (tx - cx) * 0.2; cy += (ty - cy) * 0.2;
+        dot.style.transform = "translate3d(" + cx.toFixed(1) + "px," + cy.toFixed(1) + "px,0)";
+        if (Math.abs(tx - cx) + Math.abs(ty - cy) > 0.5) requestAnimationFrame(loop); else running = false;
+      };
+      window.addEventListener("pointermove", function (e) {
+        tx = e.clientX; ty = e.clientY;
+        dot.classList.toggle("mk-hover", !!(e.target.closest && e.target.closest("a, button, [data-mk-cursor-hover]")));
+        if (!running) { running = true; requestAnimationFrame(loop); }
+      }, { passive: true });
+      document.addEventListener("pointerleave", function () { dot.style.opacity = "0"; });
+      document.addEventListener("pointerenter", function () { dot.style.opacity = "1"; });
+    }
+  }
+
+  /* ---------- Rolagem suave (Lenis, se presente) ---------- */
+  function setupLenis() {
+    if (!motion || typeof window.Lenis !== "function" || doc.hasAttribute("data-mk-no-lenis")) return;
+    lenis = new window.Lenis({ lerp: 0.1, smoothWheel: true });
+    var gsap = window.gsap, ST = window.ScrollTrigger;
+    if (gsap && ST) {
+      lenis.on("scroll", ST.update);
+      gsap.ticker.add(function (time) { lenis.raf(time * 1000); });
+      gsap.ticker.lagSmoothing(0);
+    } else {
+      (function raf(t) { lenis.raf(t); requestAnimationFrame(raf); })(performance.now());
+    }
+    document.addEventListener("click", function (e) {
+      var a = e.target.closest && e.target.closest('a[href^="#"]');
+      if (!a || a.getAttribute("href").length < 2) return;
+      var target = document.getElementById(decodeURIComponent(a.getAttribute("href").slice(1)));
+      if (!target) return;
+      e.preventDefault();
+      var offset = -(parseFloat(getComputedStyle(doc).getPropertyValue("--mk-anchor-offset")) || 80);
+      lenis.scrollTo(target, { offset: offset, onComplete: function () {
+        if (!target.hasAttribute("tabindex")) target.setAttribute("tabindex", "-1");
+        target.focus({ preventScroll: true });
+      } });
+      history.pushState(null, "", a.getAttribute("href"));
+    });
+  }
+
+  /* ---------- Preloader e início ---------- */
+  function start() {
+    setupReveals();
+    setupCounters();
+  }
+  function boot() {
+    setupScenes();
+    setupMarquees();
+    setupOffscreen();
+    setupPausa();
+    setupLenis();
+    setupHorizontals();
+    setupScrollLinked();
+    setupPointer();
+    var pre = document.querySelector("[data-mk-preloader]");
+    if (motion && pre) {
+      var t0 = performance.now();
+      var fonts = document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve();
+      Promise.race([fonts, new Promise(function (r) { setTimeout(r, 1400); })]).then(function () {
+        setTimeout(function () {
+          doc.classList.add("mk-loaded");
+          start();
+          setTimeout(function () { pre.style.display = "none"; }, 1000);
+        }, Math.max(0, 450 - (performance.now() - t0)));
+      });
+    } else {
+      if (pre) pre.style.display = "none";
+      start();
+    }
+    window.addEventListener("resize", function () {
+      vh = window.innerHeight;
+      measureHorizontals();
+      requestUpdate();
+    });
+    window.addEventListener("load", function () { measureHorizontals(); requestUpdate(); if (window.ScrollTrigger) window.ScrollTrigger.refresh(); });
+    window.__mkReady = true;
+    window.MotionKit = {
+      lenis: lenis, motion: motion,
+      refresh: function () { measureHorizontals(); requestUpdate(); },
+      get pausado() { return pausado(); },
+      pausar: function (p) { aplicarPausa(p !== false, true); }
+    };
+    window.MK = window.MotionKit;
+  }
+
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot); else boot();
+})();
+
+</script>
+</body>
+</html>
